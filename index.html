@@ -257,7 +257,9 @@
         backdrop-filter: blur(5px);
         justify-content: center;
         align-items: center;
-        transition: opacity 0.3s ease, visibility 0.3s ease;
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
       }
 
       .modal.active {
@@ -575,7 +577,7 @@
           namaProject: "Get Trash",
           deskripsiProject:
             "Get Trash! adalah game edukasi berbasis web yang mengajak pemain menangkap dan memilah sampah dengan cepat dan tepat. Game ini bertujuan meningkatkan kesadaran lingkungan melalui gameplay interaktif, sistem skor, leaderboard, efek suara, serta tampilan modern yang menarik dan mudah dimainkan.",
-          link: "https://yosel.netlify.app/",
+          link: "https://game-yosel.netlify.app/",
           kelompok: 7,
           anggotaKelompok: [
             { nama: "Marsel Stevanus Banurea", nomorPresensi: 10 },
@@ -586,7 +588,7 @@
           namaProject: "Pilih Sampah",
           deskripsiProject:
             "Pilih Sampah  adalah game sekaligus media belajar interaktif yang seru untuk membantu anak-anak mengenali jenis sampah. Melalui permainan drag-and-drop, pemain ditantang memilah dan memasukkan sampah anorganik—seperti botol plastik dan kaleng—ke tempat yang benar.",
-          link: "#project-8",
+          link: "https://santiagorpl.github.io/san/",
           kelompok: 8,
           anggotaKelompok: [
             { nama: "Gelsen Kristovan Saleleubaja", nomorPresensi: 6 },
@@ -646,26 +648,27 @@
       function openModal(e, index) {
         e.preventDefault();
         e.stopPropagation();
-        
+
         const project = PROJECT[index];
-        document.getElementById('modalTitle').textContent = project.namaProject;
-        document.getElementById('modalDesc').textContent = project.deskripsiProject;
-        
-        document.getElementById('descModal').classList.add('active');
-        document.body.style.overflow = 'hidden';
+        document.getElementById("modalTitle").textContent = project.namaProject;
+        document.getElementById("modalDesc").textContent =
+          project.deskripsiProject;
+
+        document.getElementById("descModal").classList.add("active");
+        document.body.style.overflow = "hidden";
       }
 
       function closeModal() {
-        document.getElementById('descModal').classList.remove('active');
-        document.body.style.overflow = '';
+        document.getElementById("descModal").classList.remove("active");
+        document.body.style.overflow = "";
       }
 
-      window.onclick = function(event) {
-        const modal = document.getElementById('descModal');
+      window.onclick = function (event) {
+        const modal = document.getElementById("descModal");
         if (event.target == modal) {
           closeModal();
         }
-      }
+      };
 
       // Initialize rendering
       document.addEventListener("DOMContentLoaded", renderProjects);
