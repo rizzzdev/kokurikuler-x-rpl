@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pameran Project Web X-RPL | Kelola Sampah, Kelola Masa Depan</title>
+
+    <!-- Google Fonts: Outfit for heading, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        /* Color Palette */
+        --bg-color: #0b0f19; /* Deep dark background */
+        --card-bg: #141b2d; /* Slightly lighter for cards */
+        --card-border: #1f2937;
+        --text-main: #f3f4f6;
+        --text-muted: #9ca3af;
+        --accent-yellow: #fbbf24; /* RPL Yellow */
+        --accent-yellow-glow: rgba(251, 191, 36, 0.2);
+        --gradient-accent: linear-gradient(135deg, #fbbf24, #f59e0b);
+
+        /* Shadows & Transitions */
+        --shadow-card:
+          0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+        --shadow-hover:
+          0 20px 25px -5px rgba(0, 0, 0, 0.6),
+          0 10px 10px -5px rgba(0, 0, 0, 0.4),
+          0 0 20px var(--accent-yellow-glow);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      /* Decorative Background Elements */
+      .bg-glow-1,
+      .bg-glow-2 {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(120px);
+        z-index: -1;
+        opacity: 0.15;
+        animation: float 10s infinite alternate ease-in-out;
+      }
+      .bg-glow-1 {
+        width: 500px;
+        height: 500px;
+        background: var(--accent-yellow);
+        top: -200px;
+        left: -100px;
+      }
+      .bg-glow-2 {
+        width: 400px;
+        height: 400px;
+        background: #3b82f6; /* Subtle blue complement */
+        bottom: -100px;
+        right: -100px;
+        animation-delay: -5s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(30px, 50px);
+        }
+      }
+
+      /* Header Styles */
+      header {
+        text-align: center;
+        padding: 5rem 2rem 3rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(251, 191, 36, 0.1);
+        color: var(--accent-yellow);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+      }
+
+      h1 {
+        font-family: "Outfit", sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to right, #ffffff, #a1a1aa);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      h1 span {
+        background: var(--gradient-accent);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .subtitle {
+        font-size: 1.125rem;
+        color: var(--text-muted);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Main Content */
+      main {
+        flex: 1;
+        padding: 2rem;
+        max-width: 1280px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      /* Card Styles */
+      .card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* Top Border Highlight */
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+        border-color: rgba(251, 191, 36, 0.3);
+      }
+
+      .card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+      }
+
+      .kelompok-badge {
+        background: var(--accent-yellow);
+        color: var(--bg-color);
+        font-weight: 700;
+        font-size: 0.75rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 1rem;
+        font-family: "Outfit", sans-serif;
+      }
+
+      .card-title {
+        font-family: "Outfit", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--text-main);
+        transition: var(--transition);
+      }
+
+      .card:hover .card-title {
+        color: var(--accent-yellow);
+      }
+
+      .btn-desc {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-family: "Inter", sans-serif;
+        font-size: 0.875rem;
+        cursor: pointer;
+        margin-bottom: 1.5rem;
+        transition: var(--transition);
+        display: inline-block;
+        align-self: flex-start;
+      }
+
+      .btn-desc:hover {
+        background: var(--accent-yellow);
+        color: var(--bg-color);
+        border-color: var(--accent-yellow);
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: flex;
+        visibility: hidden;
+        opacity: 0;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+        justify-content: center;
+        align-items: center;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      .modal.active {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .modal-content {
+        background-color: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1rem;
+        padding: 2rem;
+        max-width: 600px;
+        width: 90%;
+        position: relative;
+        transform: translateY(-20px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .modal.active .modal-content {
+        transform: translateY(0);
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+        color: var(--text-muted);
+        font-size: 2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: var(--transition);
+        line-height: 1;
+      }
+
+      .close-btn:hover {
+        color: var(--accent-yellow);
+      }
+
+      #modalTitle {
+        font-family: "Outfit", sans-serif;
+        color: var(--accent-yellow);
+        margin-bottom: 1rem;
+        padding-right: 2rem;
+      }
+
+      #modalDesc {
+        color: var(--text-main);
+        line-height: 1.6;
+      }
+
+      /* Members Section */
+      .members-section {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 1rem;
+        margin-top: auto;
+      }
+
+      .members-title {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .members-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .member-item {
+        font-size: 0.875rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .member-presensi {
+        color: var(--accent-yellow);
+        font-family: monospace;
+        margin-right: 0.5rem;
+        opacity: 0.8;
+        font-size: 0.8rem;
+      }
+
+      /* Link Icon indicator */
+      .link-icon {
+        position: absolute;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 32px;
+        height: 32px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-main);
+        transition: var(--transition);
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+
+      .card:hover .link-icon {
+        opacity: 1;
+        transform: translateX(0);
+        background: var(--accent-yellow);
+        color: var(--bg-color);
+      }
+
+      .link-icon svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        margin-top: 4rem;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        background: rgba(20, 27, 45, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .nav-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        font-family: "Outfit", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--accent-yellow);
+        text-decoration: none;
+        letter-spacing: 1px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--text-main);
+      }
+
+      .nav-links a.active {
+        border-bottom: 2px solid var(--accent-yellow);
+        padding-bottom: 0.2rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        header {
+          padding: 3rem 1.5rem 1.5rem;
+        }
+        main {
+          padding: 1.5rem 1rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-container {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Ambient glow -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">X-RPL</a>
+        <div class="nav-links">
+          <a href="index.html" class="active">Projects</a>
+          <a href="dokumentasi.html">Dokumentasi</a>
+        </div>
+      </div>
+    </nav>
+
+    <header>
+      <div class="badge">Kelas X-RPL</div>
+      <h1>Kelola Sampah,<br /><span>Kelola Masa Depan</span></h1>
+      <p class="subtitle">
+        Kumpulan project website inovatif dari siswa-siswi kelas X Rekayasa
+        Perangkat Lunak untuk mendukung pengelolaan sampah.
+      </p>
+    </header>
+
+    <main>
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Cards will be injected here by Javascript -->
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Kelas X-RPL. Dibuat dengan 💛 dan kode.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="descModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+
+    <script>
+      // Data 8 Project sesuai struktur yang diminta
+      const PROJECT = [
+        {
+          namaProject: "Trash Academy",
+          deskripsiProject:
+            "Trash Academy adalah game edukatif interaktif yang mengajarkan pemilahan sampah kepada pemain. Dengan sistem level progresif, pemain mengumpulkan koin, membuka koleksi, dan bersaing di leaderboard. Fitur musik, efek suara, dan tema lingkungan membuat pembelajaran menjadi menyenangkan dan engaging.",
+          link: "https://trash-acdemy.vercel.app/",
+          kelompok: 1,
+          anggotaKelompok: [
+            { nama: "Oswald Tito Setyo Budi", nomorPresensi: 12 },
+            { nama: "Stephen Abraham", nomorPresensi: 14 },
+            { nama: "Surya Nugrahaningtiyas", nomorPresensi: 15 },
+          ],
+        },
+        {
+          namaProject: "EcoFuture",
+          deskripsiProject:
+            "EcoFuture adalah platform edukasi digital bertema 'Mengelola Sampah, Mengelola Masa Depan'. Website ini memberikan panduan praktis tentang pemilahan sampah (Organik, Anorganik, dan B3) serta memperkenalkan program pengelolaan limbah berkelanjutan untuk mewujudkan lingkungan yang lebih hijau.",
+          link: "https://website-kokulikuler.vercel.app/",
+          kelompok: 2,
+          anggotaKelompok: [
+            { nama: "Vinzent Robertho Rumere", nomorPresensi: 17 },
+            { nama: "Yohanes Bawon", nomorPresensi: 18 },
+          ],
+        },
+        {
+          namaProject: "Brickita",
+          deskripsiProject:
+            "Brickita adalah website kampanye ecobrick berbasis SPA yang dibuat menggunakan HTML, CSS, dan JavaScript murni dengan database localStorage. Platform ini menyajikan galeri karya kreatif siswa, penilaian interaktif bintang oleh dewan guru, dan papan peringkat otomatis karya terunik berdasarkan perolehan skor.",
+          link: "https://brikitakokulikuler.netlify.app/",
+          kelompok: 3,
+          anggotaKelompok: [
+            { nama: "Febryan Imanuel Puay", nomorPresensi: 5 },
+            { nama: "Geovany Durop Korokai", nomorPresensi: 7 },
+          ],
+        },
+        {
+          namaProject: "Game Pilah Sampah",
+          deskripsiProject:
+            "Game Pilah Sampah adalah aplikasi edukasi interaktif berbasis web yang mengajarkan cara memilah sampah dengan benar. Dilengkapi materi pembelajaran tentang sampah organik, anorganik, dan B3, serta permainan seru dengan sistem skor untuk menguji pemahaman pemain dalam menjaga kebersihan lingkungan.",
+          link: "https://game-pilah-sampah.vercel.app/",
+          kelompok: 4,
+          anggotaKelompok: [
+            { nama: "Marcellino Melvin Willis", nomorPresensi: 9 },
+            { nama: "Vines Fernando Siritoitet", nomorPresensi: 16 },
+          ],
+        },
+        {
+          namaProject: "EcoBank",
+          deskripsiProject:
+            "EcoBank adalah aplikasi web Single Page Application berbasis HTML, CSS, dan JavaScript murni yang dirancang untuk memanajemen operasional bank sampah. Menampilkan antarmuka premium yang responsif, sistem ini terintegrasi penuh mengelola data nasabah, jenis sampah, pencatatan transaksi setor, hingga penarikan saldo secara praktis.",
+          link: "https://ecobank-sigma.vercel.app/",
+          kelompok: 5,
+          anggotaKelompok: [
+            { nama: "Alfaro Naras Kenipa", nomorPresensi: 1 },
+            { nama: "Mutiara Zahratul Ahlam", nomorPresensi: 11 },
+          ],
+        },
+        {
+          namaProject: "EcoSort",
+          deskripsiProject:
+            "EcoSort adalah platform edukasi berbasis web yang membantu masyarakat mengenali dan memilah sampah organik, anorganik, dan B3. Dilengkapi game interaktif, statistik, serta dark mode untuk pengalaman belajar yang menyenangkan dan mudah dipahami.",
+          link: "https://ambatukam-echo.vercel.app/",
+          kelompok: 6,
+          anggotaKelompok: [
+            { nama: "Aril Steven Sitohang", nomorPresensi: 3 },
+            { nama: "David Yehuda Surbakti", nomorPresensi: 4 },
+          ],
+        },
+        {
+          namaProject: "Get Trash",
+          deskripsiProject:
+            "Get Trash! adalah game edukasi berbasis web yang mengajak pemain menangkap dan memilah sampah dengan cepat dan tepat. Game ini bertujuan meningkatkan kesadaran lingkungan melalui gameplay interaktif, sistem skor, leaderboard, efek suara, serta tampilan modern yang menarik dan mudah dimainkan.",
+          link: "https://yosel.netlify.app/",
+          kelompok: 7,
+          anggotaKelompok: [
+            { nama: "Marsel Stevanus Banurea", nomorPresensi: 10 },
+            { nama: "Yokhanan Yabes Alfa Tyanto", nomorPresensi: 19 },
+          ],
+        },
+        {
+          namaProject: "Pilih Sampah",
+          deskripsiProject:
+            "Pilih Sampah  adalah game sekaligus media belajar interaktif yang seru untuk membantu anak-anak mengenali jenis sampah. Melalui permainan drag-and-drop, pemain ditantang memilah dan memasukkan sampah anorganik—seperti botol plastik dan kaleng—ke tempat yang benar.",
+          link: "#project-8",
+          kelompok: 8,
+          anggotaKelompok: [
+            { nama: "Gelsen Kristovan Saleleubaja", nomorPresensi: 6 },
+            { nama: "Santiago Tan", nomorPresensi: 13 },
+          ],
+        },
+      ];
+
+      // Render project cards
+      const projectsGrid = document.getElementById("projectsGrid");
+
+      // SVG icon for the link
+      const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="currentColor"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>`;
+
+      function renderProjects() {
+        let htmlContent = "";
+
+        PROJECT.forEach((project, index) => {
+          // Generate members list HTML
+          const membersHtml = project.anggotaKelompok
+            .map(
+              (member) => `
+                    <li class="member-item">
+                        <span class="member-presensi">${String(member.nomorPresensi).padStart(2, "0")}</span>
+                        <span class="member-nama">${member.nama}</span>
+                    </li>
+                `,
+            )
+            .join("");
+
+          // Generate Card HTML
+          htmlContent += `
+                    <a href="${project.link}" class="card" aria-label="Lihat project ${project.namaProject}">
+                        <div class="card-header">
+                            <span class="kelompok-badge">Kelompok ${project.kelompok}</span>
+                        </div>
+                        <h2 class="card-title">${project.namaProject}</h2>
+                        <button class="btn-desc" onclick="openModal(event, ${index})">Lihat Deskripsi</button>
+                        
+                        <div class="members-section">
+                            <div class="members-title">Anggota Tim</div>
+                            <ul class="members-list">
+                                ${membersHtml}
+                            </ul>
+                        </div>
+
+                        <div class="link-icon">
+                            ${arrowIcon}
+                        </div>
+                    </a>
+                `;
+        });
+
+        projectsGrid.innerHTML = htmlContent;
+      }
+
+      function openModal(e, index) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const project = PROJECT[index];
+        document.getElementById('modalTitle').textContent = project.namaProject;
+        document.getElementById('modalDesc').textContent = project.deskripsiProject;
+        
+        document.getElementById('descModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        document.getElementById('descModal').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      window.onclick = function(event) {
+        const modal = document.getElementById('descModal');
+        if (event.target == modal) {
+          closeModal();
+        }
+      }
+
+      // Initialize rendering
+      document.addEventListener("DOMContentLoaded", renderProjects);
+    </script>
+  </body>
+</html>
